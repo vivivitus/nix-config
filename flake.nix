@@ -23,6 +23,12 @@
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    xpadneo = {
+      url = "github:atar-axis/xpadneo/v0.10.5";
+      flake = false;
+    };
+
   };
 
   outputs =

@@ -22,5 +22,6 @@
     sops
     age
     jq
+    umu-launcher
   ];
 }

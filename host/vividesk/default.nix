@@ -27,6 +27,7 @@
     ../common/optional/plymouth.nix
     ../common/optional/steam.nix
     ../common/virtualisation/libvirt.nix
+    ../common/virtualisation/podman.nix
     ../common/virtualisation/bottles.nix
     ../common/virtualisation/virtualbox.nix
     ../common/virtualisation/vagrant.nix
@@ -41,11 +42,27 @@
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = false;
 
+  hardware.xpadneo.enable = true;
+
   services.ratbagd.enable = true;
   services.xserver.enable = true;
 
   boot = {
-    kernelPackages = pkgs.linuxKernel.packages.linux_zen;
+    kernelPackages = pkgs.linuxKernel.packages.linux_zen.extend (
+      final: prev: {
+        xpadneo = prev.xpadneo.overrideAttrs (old: {
+          version = "0.10.5";
+          src = {
+            outPath = inputs.xpadneo;
+            name = "xpadneo-0.10.5";
+          };
+          setSourceRoot = ''
+            export sourceRoot="$(pwd)/source/hid-xpadneo/src"
+          '';
+        });
+      }
+    );
+
     kernelModules = [
       "kvm-amd"
       "nct6775"
@@ -81,7 +98,9 @@
 
   hardware = {
     graphics = {
+      enable32Bit = true;
       extraPackages = with pkgs; [
+        rocmPackages.clr.icd
         libva-vdpau-driver
         libvdpau-va-gl
       ];

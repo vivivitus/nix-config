@@ -5,8 +5,17 @@
       stdenv.cc.cc
       zlib
       glib
-      xorg.libX11
-      # Hier kannst du weitere Bibliotheken ergänzen, falls eine Extension danach verlangt
+      fuse
+      libX11
+      libXcursor
+      libXi
+      libXrandr
+      libXrender
+      libXScrnSaver
+      libxcb
+      libGL
+      libxkbcommon
+      wayland
     ];
   };
 }

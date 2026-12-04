@@ -35,6 +35,10 @@
     home-manager.enable = true;
   };
 
+  nixpkgs.config.permittedInsecurePackages = [
+    "python3.13-pybars3-0.9.7"
+  ];
+
   home = {
     username = lib.mkDefault "vivian";
     homeDirectory = lib.mkDefault "/home/${config.home.username}";
