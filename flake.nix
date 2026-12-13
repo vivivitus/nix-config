@@ -2,7 +2,7 @@
   description = "Personal NixOS and Home-Manager configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     hardware = {
       url = "github:nixos/nixos-hardware";
@@ -15,7 +15,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -23,12 +23,6 @@
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    xpadneo = {
-      url = "github:atar-axis/xpadneo/v0.10.5";
-      flake = false;
-    };
-
   };
 
   outputs =

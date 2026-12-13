@@ -1,9 +1,7 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
-  hardware = {
-    steam-hardware.enable = true;
-  };
+  hardware.steam-hardware.enable = true;
 
   nixpkgs.config.allowUnfreePredicate =
     pkg:
@@ -15,5 +13,9 @@
 
   programs.steam = {
     enable = true;
+    extraCompatPackages = with pkgs; [
+      proton-ge-bin
+      proton-cachyos-bin
+    ];
   };
 }

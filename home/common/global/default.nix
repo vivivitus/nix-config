@@ -18,7 +18,7 @@
       allowUnfree = true;
       allowUnfreePredicate = (_: true);
       permittedInsecurePackages = [
-        "python3.13-pybars3-0.9.7"
+        "python3.14-pybars3-0.9.7"
       ];
     };
   };
@@ -37,10 +37,6 @@
   programs = {
     home-manager.enable = true;
   };
-
-  nixpkgs.config.permittedInsecurePackages = [
-    "python3.13-pybars3-0.9.7"
-  ];
 
   home = {
     username = lib.mkDefault "vivian";

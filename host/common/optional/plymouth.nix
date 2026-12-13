@@ -3,10 +3,6 @@
     plymouth.enable = true;
     plymouth.theme = "breeze";
     consoleLogLevel = 3;
-    initrd = {
-      verbose = false;
-      systemd.enable = true;
-    };
     kernelParams = [
       "quiet"
       "splash"
