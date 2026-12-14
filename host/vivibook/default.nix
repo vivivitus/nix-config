@@ -20,21 +20,18 @@
 
   ];
 
-  nixpkgs.hostPlatform.system = "x86_64-linux";
   system.stateVersion = "24.05";
 
   hardware.cpu.intel.updateMicrocode = true;
   powerManagement.cpuFreqGovernor = "powersave";
 
   boot = {
-    kernelPackages = pkgs.linuxKernel.packages.linux_zen;
     kernelModules = [ "kvm-intel" ];
     kernelParams = [
       "iomem=relaxed"
       "i915.force_probe=a7a0"
       "i915.enable_guc=2"
     ];
-    extraModulePackages = [ ];
 
     initrd = {
       availableKernelModules = [

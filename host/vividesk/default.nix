@@ -34,7 +34,6 @@
 
   services.fwupd.enable = true;
 
-  nixpkgs.hostPlatform.system = "x86_64-linux";
   system.stateVersion = "24.05";
 
   hardware.xpadneo.enable = true;
@@ -42,13 +41,10 @@
   services.ratbagd.enable = true;
 
   boot = {
-    kernelPackages = pkgs.linuxKernel.packages.linux_zen;
-
     kernelModules = [
       "kvm-amd"
       "nct6775"
     ];
-    extraModulePackages = [ ];
 
     kernelParams = [
       "acpi_enforce_resources=lax"

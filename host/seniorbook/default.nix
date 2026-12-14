@@ -13,17 +13,14 @@
     ../common/optional/gnome.nix
   ];
 
-  nixpkgs.hostPlatform.system = "x86_64-linux";
   system.stateVersion = "26.05";
 
   hardware.cpu.intel.updateMicrocode = true;
   powerManagement.cpuFreqGovernor = "powersave";
 
   boot = {
-    kernelPackages = pkgs.linuxKernel.packages.linux_zen;
     kernelModules = [ "kvm-intel" ];
     kernelParams = [ ];
-    extraModulePackages = [ ];
 
     initrd = {
       availableKernelModules = [

@@ -20,16 +20,13 @@
     ../common/optional/build-env.nix
   ];
 
-  nixpkgs.hostPlatform.system = "x86_64-linux";
   system.stateVersion = "24.05";
 
   hardware.cpu.intel.updateMicrocode = true;
   powerManagement.cpuFreqGovernor = "powersave";
 
   boot = {
-    kernelPackages = pkgs.linuxKernel.packages.linux_zen;
     kernelModules = [ "kvm-intel" ];
-    extraModulePackages = [ ];
 
     initrd = {
       availableKernelModules = lib.mkForce [

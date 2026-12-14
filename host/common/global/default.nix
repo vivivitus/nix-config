@@ -1,4 +1,4 @@
-{ inputs, outputs, lib, ... }: {
+{ pkgs, inputs, outputs, lib, ... }: {
   imports = [
     inputs.home-manager.nixosModules.home-manager
     ./locales.nix
@@ -11,6 +11,7 @@
 
   nixpkgs = {
     #overlays = builtins.attrValues outputs.overlays;
+    hostPlatform.system = "x86_64-linux";
     config = {
       allowUnfree = true;
     };
@@ -20,6 +21,9 @@
 
   # --- Shared boot, networking, services ---
   # Seniorbook uses GRUB and must mkForce these off.
+  boot.kernelPackages = lib.mkDefault (pkgs.linuxKernel.packages.linux_zen);
+  boot.extraModulePackages = lib.mkDefault [ ];
+  boot.initrd.kernelModules = lib.mkDefault [ ];
   boot.loader.systemd-boot.enable = lib.mkDefault true;
   boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;

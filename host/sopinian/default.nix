@@ -26,18 +26,15 @@
     ../common/virtualisation/bottles.nix
   ];
 
-  nixpkgs.hostPlatform.system = "x86_64-linux";
   system.stateVersion = "26.05";
 
   hardware.bluetooth.powerOnBoot = lib.mkForce true;
 
   boot = {
-    kernelPackages = pkgs.linuxKernel.packages.linux_zen;
     kernelModules = [
       "kvm-amd"
       "nct6775"
     ];
-    extraModulePackages = [ ];
 
     kernelParams = [
       "acpi_enforce_resources=lax"
