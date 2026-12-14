@@ -1,7 +1,7 @@
-{ pkgs, inputs, ... }: {
+{ pkgs, inputs, lib, ... }: {
   imports = [
     inputs.hardware.nixosModules.common-cpu-intel
-    # inputs.hardware.nixosModules.common-gpu-intel
+
     inputs.hardware.nixosModules.common-pc-ssd
 
     ./storage.nix
@@ -32,7 +32,7 @@
     extraModulePackages = [ ];
 
     initrd = {
-      availableKernelModules = [
+      availableKernelModules = lib.mkForce [
         "xhci_pci"
         "nvme"
         "usb_storage"
@@ -41,12 +41,6 @@
       ];
       kernelModules = [ ];
       luks.devices."root".device = "/dev/disk/by-uuid/5aafefc9-e0f9-46ee-a217-7b453219f36e";
-    };
-
-    loader = {
-      systemd-boot.enable = true;
-      systemd-boot.configurationLimit = 5;
-      efi.canTouchEfiVariables = true;
     };
   };
 }

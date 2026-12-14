@@ -1,4 +1,4 @@
-{ inputs, outputs, ... }: {
+{ inputs, outputs, lib, ... }: {
   imports = [
     inputs.home-manager.nixosModules.home-manager
     ./locales.nix
@@ -17,4 +17,23 @@
   };
   hardware.enableRedistributableFirmware = true;
   hardware.enableAllFirmware = true;
+
+  # --- Shared boot, networking, services ---
+  # Seniorbook uses GRUB and must mkForce these off.
+  boot.loader.systemd-boot.enable = lib.mkDefault true;
+  boot.loader.systemd-boot.configurationLimit = 5;
+  boot.loader.efi.canTouchEfiVariables = true;
+  boot.initrd.availableKernelModules = lib.mkDefault [
+    "xhci_pci"
+    "nvme"
+    "ahci"
+    "usb_storage"
+    "sd_mod"
+  ];
+
+  services.openssh.enable = true;
+  networking.networkmanager.enable = true;
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = lib.mkDefault false;
+  services.xserver.enable = true;
 }

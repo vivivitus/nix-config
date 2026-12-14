@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }: {
+{ pkgs, inputs, lib, ... }: {
   imports = [
     inputs.hardware.nixosModules.common-cpu-intel
     inputs.hardware.nixosModules.common-gpu-intel
@@ -39,8 +39,10 @@
     };
 
     loader = {
-      boot.loader.grub.enable = true;
-      boot.loader.grub.device = "/dev/sda";
+      # Seniorbook boots with GRUB, not systemd-boot.
+      systemd-boot.enable = lib.mkForce false;
+      grub.enable = true;
+      grub.device = "/dev/sda";
     };
   };
 }

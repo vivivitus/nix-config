@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+  lib,
   modulesPath,
   ...
 }:
@@ -28,11 +29,7 @@
   nixpkgs.hostPlatform.system = "x86_64-linux";
   system.stateVersion = "26.05";
 
-  hardware.enableAllFirmware = true;
-  hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = true;
-
-  services.xserver.enable = true;
+  hardware.bluetooth.powerOnBoot = lib.mkForce true;
 
   boot = {
     kernelPackages = pkgs.linuxKernel.packages.linux_zen;
@@ -59,10 +56,7 @@
     };
 
     loader = {
-      systemd-boot.enable = true;
-      systemd-boot.configurationLimit = 5;
       systemd-boot.memtest86.enable = true;
-      efi.canTouchEfiVariables = true;
     };
   };
 

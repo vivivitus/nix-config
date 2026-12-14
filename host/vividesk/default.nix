@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+  lib,
   modulesPath,
   ...
 }:
@@ -12,7 +13,6 @@
 
     (modulesPath + "/installer/scan/not-detected.nix")
 
-    #./ddcci.nix
     ./storage.nix
     ./lm_sensors.nix
     ./networking.nix
@@ -30,8 +30,6 @@
     ../common/virtualisation/libvirt.nix
     ../common/virtualisation/podman.nix
     ../common/virtualisation/bottles.nix
-    #../common/virtualisation/virtualbox.nix
-    #../common/virtualisation/vagrant.nix
   ];
 
   services.fwupd.enable = true;
@@ -39,14 +37,9 @@
   nixpkgs.hostPlatform.system = "x86_64-linux";
   system.stateVersion = "24.05";
 
-  hardware.enableAllFirmware = true;
-  hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = false;
-
   hardware.xpadneo.enable = true;
 
   services.ratbagd.enable = true;
-  services.xserver.enable = true;
 
   boot = {
     kernelPackages = pkgs.linuxKernel.packages.linux_zen;
@@ -62,7 +55,7 @@
     ];
 
     initrd = {
-      availableKernelModules = [
+      availableKernelModules = lib.mkForce [
         "nvme"
         "xhci_pci"
         "ahci"
@@ -77,10 +70,7 @@
     };
 
     loader = {
-      systemd-boot.enable = true;
-      systemd-boot.configurationLimit = 5;
       systemd-boot.memtest86.enable = true;
-      efi.canTouchEfiVariables = true;
     };
   };
 

@@ -1,7 +1,7 @@
-{ pkgs, inputs, ... }: {
+{ pkgs, inputs, lib, ... }: {
   imports = [
     inputs.hardware.nixosModules.common-cpu-intel
-    # inputs.hardware.nixosModules.common-gpu-intel
+
     inputs.hardware.nixosModules.common-pc-ssd
 
     ./storage.nix
@@ -14,8 +14,6 @@
     ../common/optional/printing.nix
     ../common/optional/gnome.nix
     ../common/optional/plymouth.nix
-    #../common/optional/adb-rules.nix
-    #../common/optional/network-diag.nix
     ../common/optional/steam.nix
     ../common/virtualisation/libvirt.nix
     ../common/virtualisation/virtualbox.nix
@@ -53,22 +51,9 @@
     };
 
     loader = {
-      systemd-boot.enable = true;
       systemd-boot.configurationLimit = 5;
-      efi.canTouchEfiVariables = true;
     };
   };
-
-  # services.undervolt = {
-  #   enable = true;
-  #   verbose = true;
-  #   uncoreOffset = -40;
-  #   coreOffset = -40;
-  #   gpuOffset= -40;
-  #   analogioOffset = -40;
-  # };
-
-  # hardware.usb-modeswitch.enable = true;
 
   services = {
 
@@ -84,9 +69,6 @@
 
   environment.sessionVariables = {
     STEAM_FORCE_DESKTOPUI_SCALING = "2";
-  };
-
-  environment.sessionVariables = {
     QT_AUTO_SCREEN_SCALE_FACTOR = "auto";
   };
 }
