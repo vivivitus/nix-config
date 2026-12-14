@@ -17,7 +17,7 @@
     ./lm_sensors.nix
     ./networking.nix
     ./pipewire.nix
-    ./ollama.nix
+    ./llama-cpp.nix
     ../common/global
     ../common/user/vivian
     ../common/optional/nix-ld.nix

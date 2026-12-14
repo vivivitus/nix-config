@@ -33,7 +33,7 @@ in
       jnoortheen.nix-ide
       ms-python.python
       ms-vscode-remote.remote-ssh
-      continue.continue
+      #continue.continue
     ];
   };
 }

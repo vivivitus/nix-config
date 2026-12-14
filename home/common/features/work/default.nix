@@ -7,6 +7,7 @@
     ./3d-printing.nix
     ./kicad.nix
     ./masterpdfeditor.nix
+    ./opencode.nix
   ];
 
   services.nextcloud-client = {

@@ -12,6 +12,7 @@ in
       "networkmanager"
       "video"
       "audio"
+      "render" # chatgpt sagt für llama-cpp
       "lp"
       "scanner"
       "plugdev"
